@@ -1,0 +1,9 @@
+{{- $url := urls.Parse .Destination -}}
+{{- $siteURL := urls.Parse site.BaseURL -}}
+{{- $external := and $url.Hostname (ne (lower $url.Hostname) (lower $siteURL.Hostname)) -}}
+{{- $webLink := in (slice "" "http" "https") $url.Scheme -}}
+<a href="{{ .Destination | safeURL }}"
+  {{- with .Title }} title="{{ . }}"{{ end }}
+  {{- if and $external $webLink }} target="_blank" rel="noopener"{{ end -}}
+>{{ .Text }}</a>
+{{- /* Trim whitespace after the inline element. */ -}}
