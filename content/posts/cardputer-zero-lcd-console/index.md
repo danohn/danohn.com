@@ -2,7 +2,7 @@
 title: Turning the Cardputer Zero’s LCD Into a Linux Console
 description: How I got a native Linux console on the Cardputer Zero’s built-in display, with the factory keyboard map and a way back to APPLaunch.
 date: 2026-11-30T10:56:00+11:00
-lastmod: 2026-11-30T10:56:00+11:00
+lastmod: 2026-11-30T11:06:06+11:00
 draft: false
 authors:
   - Daniel Ohnesorge
@@ -50,7 +50,7 @@ sudo setupcon --keyboard-only --save-only
 
 ## Making it reversible
 
-I put the setup into a small Bash script with three commands. `status` shows the running and saved console settings. `apply` backs up the boot files and service settings before changing them. `restore` puts the saved configuration back over SSH, even if the LCD device is missing.
+I put the setup into a small Bash script with three commands. `status` shows the running and saved console settings. `apply` backs up the boot files and service settings before changing them. `restore` puts the saved configuration back over SSH, even if the LCD device is missing. [Script and setup instructions on GitHub](https://github.com/danohn/cardputer-zero-console)
 
 I confirmed the LCD console on my Cardputer and tested the script’s apply and restore paths with temporary files and simulated services. Running the script from scratch on a fresh image is still on my list.
 
